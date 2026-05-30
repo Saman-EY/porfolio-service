@@ -1,0 +1,22 @@
+import express from "express";
+import type { Application } from "express";
+import { allExceptionHandler } from "./common/exceptions/all-exception.handler.js";
+import { notFoundHandler } from "./common/exceptions/not-found.handler.js";
+import MainRouter from "./AllRoutes.js";
+import "dotenv/config";
+import { corsConfig } from "./common/config/cors.config.js";
+const app: Application = express();
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+app.use(corsConfig);
+
+app.use(MainRouter);
+
+notFoundHandler(app);
+allExceptionHandler(app);
+
+app.listen(4000, () => {
+  console.log("Server is running on port 4000 - http://localhost:4000");
+});
