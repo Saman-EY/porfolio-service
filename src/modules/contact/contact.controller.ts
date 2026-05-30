@@ -1,6 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 import nodemailer from "nodemailer";
 import { Resend } from "resend";
+import { verifyTurnstile } from "../../common/config/turnsTitle.js";
 
 export const getUser = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
@@ -13,9 +14,17 @@ export const getUser = async (req: Request, res: Response, next: NextFunction): 
 };
 
 export const SendEmail = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-  const { name, email, message } = req.body;
+  const { name, email, message, turnstileToken } = req.body;
 
   try {
+    const isHuman = await verifyTurnstile(turnstileToken);
+    if (!isHuman) {
+      const err = Object.assign(new Error("Captcha verification failed"), {
+        status: 403,
+      });
+      return next(err);
+    }
+
     const resend = new Resend(process.env.RESEND_API_KEY);
 
     const info = await resend.emails.send({

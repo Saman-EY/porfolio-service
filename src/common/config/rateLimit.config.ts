@@ -20,7 +20,7 @@ const getClientIp = (req: Request): string => {
 
 export const rateLimiter = rateLimit({
   windowMs: 40 * 1000,
-  max: 5,
+  max: 3,
   standardHeaders: true,
   legacyHeaders: false,
   keyGenerator: getClientIp,
