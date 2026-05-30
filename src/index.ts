@@ -9,7 +9,7 @@ const app: Application = express();
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-
+app.set("trust proxy", 1); // trust first proxy (Render/Cloudflare)
 app.use(corsConfig);
 
 app.use(MainRouter);
