@@ -1,5 +1,4 @@
 import type { NextFunction, Request, Response } from "express";
-import nodemailer from "nodemailer";
 import { Resend } from "resend";
 import { verifyTurnstile } from "../../common/config/turnsTitle.js";
 
@@ -25,8 +24,8 @@ export const SendEmail = async (req: Request, res: Response, next: NextFunction)
       return next(err);
     }
 
+    // *** WITH RESEND
     const resend = new Resend(process.env.RESEND_API_KEY);
-
     const info = await resend.emails.send({
       from: `Portfolio <onboarding@resend.dev>`, // use their domain until you verify yours
       to: process.env.SMTP_USER!, // your email
@@ -39,6 +38,7 @@ export const SendEmail = async (req: Request, res: Response, next: NextFunction)
        `,
     });
 
+    // *** WITH NODEMAILER
     // const transporter = nodemailer.createTransport({
     //   // host: process.env.SMTP_HOST,
     //   // port: Number(process.env.SMTP_PORT),

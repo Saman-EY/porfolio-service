@@ -5,8 +5,10 @@ import { notFoundHandler } from "./common/exceptions/not-found.handler.js";
 import MainRouter from "./AllRoutes.js";
 import "dotenv/config";
 import { corsConfig } from "./common/config/cors.config.js";
+import helmet from "helmet";
 const app: Application = express();
 
+app.use(helmet());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.set("trust proxy", 1); // trust first proxy (Render/Cloudflare)
