@@ -16,13 +16,13 @@ export const SendEmail = async (req: Request, res: Response, next: NextFunction)
   const { name, email, message, turnstileToken } = req.body;
 
   try {
-    const isHuman = await verifyTurnstile(turnstileToken);
-    if (!isHuman) {
-      const err = Object.assign(new Error("Captcha verification failed"), {
-        status: 403,
-      });
-      return next(err);
-    }
+    // const isHuman = await verifyTurnstile(turnstileToken);
+    // if (!isHuman) {
+    //   const err = Object.assign(new Error("Captcha verification failed"), {
+    //     status: 403,
+    //   });
+    //   return next(err);
+    // }
 
     // *** WITH RESEND
     const resend = new Resend(process.env.RESEND_API_KEY);
