@@ -2,7 +2,7 @@
 import { body } from "express-validator";
 
 export const contactValidation = [
-  body("turnstileToken").notEmpty().withMessage("Captcha token is required"),
+  // body("turnstileToken").notEmpty().withMessage("Captcha token is required"),
 
   body("name")
     .trim()
